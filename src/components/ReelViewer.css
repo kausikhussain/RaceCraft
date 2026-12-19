@@ -1,0 +1,222 @@
+.ktm-reel-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-viewer);
+  background: rgba(11, 11, 12, 0.94);
+  backdrop-filter: blur(22px);
+  color: var(--warm-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px var(--gutter);
+}
+
+.ktm-reel-viewer-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.ktm-reel-side-preview {
+  width: 165px;
+  aspect-ratio: 9 / 15;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  background: var(--coal);
+  color: var(--warm-white);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  opacity: 0.65;
+  text-align: left;
+  transition: opacity 200ms ease, transform 240ms var(--ease-out);
+}
+
+.ktm-reel-side-preview:hover {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.ktm-reel-phone-frame {
+  position: relative;
+  width: min(390px, 90vw);
+  height: min(690px, 84svh);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #14151a;
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  touch-action: none;
+  will-change: transform;
+  animation: reel-pop-in 420ms var(--ease-out) both;
+}
+
+@keyframes reel-pop-in {
+  from { opacity: 0; transform: scale(0.86) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ktm-reel-viewer-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ktm-reel-viewer-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 11, 12, 0.72) 0%,
+    rgba(11, 11, 12, 0.08) 32%,
+    rgba(11, 11, 12, 0.22) 55%,
+    rgba(11, 11, 12, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.ktm-reel-viewer-header {
+  position: relative;
+  z-index: 3;
+  padding: 12px 14px;
+}
+
+.ktm-reel-segments {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.ktm-reel-seg {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(247, 245, 242, 0.25);
+  overflow: hidden;
+}
+
+.ktm-reel-seg-fill {
+  height: 100%;
+  background: var(--orange);
+  width: 0%;
+}
+
+.ktm-reel-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ktm-reel-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ktm-reel-kb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ktm-reel-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ktm-reel-ctrl-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(11, 11, 12, 0.45);
+  color: var(--warm-white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ktm-reel-viewer-bottom {
+  position: relative;
+  z-index: 3;
+  padding: 16px;
+}
+
+.ktm-reel-viewer-title {
+  margin: 0 0 6px;
+  font-weight: 900;
+  font-variation-settings: "wdth" 70, "wght" 900;
+  font-size: 26px;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.ktm-reel-viewer-story {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--bone);
+}
+
+.ktm-reel-bike-card {
+  padding-top: 10px;
+  border-top: 1px solid rgba(247, 245, 242, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ktm-reel-match {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+}
+
+.ktm-reel-bike-name {
+  display: block;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.ktm-reel-bike-price {
+  display: block;
+  font-size: 13px;
+  color: var(--bone);
+}
+
+.ktm-reel-keys-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--steel);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .ktm-reel-side-preview {
+    display: none;
+  }
+}

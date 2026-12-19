@@ -1,0 +1,303 @@
+.ktm-types {
+  position: relative;
+  height: 100svh;
+  min-height: 580px;
+  width: 100%;
+  background: var(--ink);
+  overflow: clip;
+  padding-top: 0;
+}
+
+.ktm-doors-row {
+  display: flex;
+  width: calc(100% + 104px);
+  margin-left: -48px;
+  height: 100%;
+  gap: 6px;
+}
+
+.ktm-door {
+  position: relative;
+  flex: 0 0 11.5%;
+  height: 100%;
+  background: var(--orange);
+  color: var(--ink);
+  transform: skewX(-6deg);
+  transform-origin: center center;
+  overflow: hidden;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  transition:
+    flex-grow 540ms var(--ease-out),
+    flex-basis 540ms var(--ease-out),
+    background-color 360ms var(--ease-out);
+}
+
+.ktm-door[data-open="true"] {
+  flex: 1 1 54%;
+  background: #f7f5f2;
+  cursor: default;
+}
+
+.ktm-door-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: skewX(6deg);
+  transform-origin: center center;
+  padding: clamp(96px, 11vh, 122px) clamp(60px, 5.5vw, 88px) calc(22px + var(--bar) + env(safe-area-inset-bottom, 0px)) clamp(60px, 4.5vw, 76px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 861px) {
+  .ktm-door[data-open="false"] .ktm-door-inner {
+    padding-inline: 44px 14px;
+  }
+
+  .ktm-door:first-child[data-open="false"] .ktm-door-inner {
+    padding-left: 58px;
+  }
+}
+
+.ktm-door-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  transition:
+    font-size 440ms var(--ease-out),
+    color 320ms ease,
+    font-variation-settings 440ms var(--ease-out);
+}
+
+.ktm-door[data-open="false"] .ktm-door-title {
+  font-size: clamp(20px, 2vw, 30px);
+  font-variation-settings: "wdth" 58, "wght" 900;
+  color: var(--ink);
+}
+
+.ktm-door[data-open="true"] .ktm-door-title {
+  font-size: clamp(38px, 6.4vw, 94px);
+  font-variation-settings: "wdth" 122, "wght" 900;
+  color: #cf4600;
+  letter-spacing: -0.02em;
+}
+
+.ktm-door-closed-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ktm-door[data-open="true"] .ktm-door-closed-trigger {
+  display: none;
+}
+
+.ktm-door-visual {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.ktm-door-photo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(520px, 86%);
+  max-height: 310px;
+  transition: transform 460ms var(--ease-out), filter 360ms ease, opacity 360ms ease;
+}
+
+.ktm-door-photo-wrap.is-framed {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 11, 12, 0.16);
+  box-shadow: 0 22px 44px rgba(11, 11, 12, 0.24);
+}
+
+.ktm-door-real-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.ktm-door-photo-wrap.is-cutout .ktm-door-real-img {
+  object-fit: contain;
+  filter: drop-shadow(0 18px 18px rgba(11, 11, 12, 0.34));
+}
+
+.ktm-door[data-open="false"] .ktm-door-photo-wrap {
+  width: 170%;
+  transform: translateX(-6%);
+  filter: grayscale(100%) contrast(125%) brightness(0.84);
+  opacity: 0.72;
+}
+
+.ktm-door[data-open="true"] .ktm-door-photo-wrap {
+  transform: scale(1);
+}
+
+.ktm-door-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(240px, 1fr);
+  gap: 20px;
+  align-items: end;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out), visibility 320ms var(--ease-out);
+}
+
+.ktm-door[data-open="true"] .ktm-door-body {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ktm-door-copy-col {
+  display: grid;
+  gap: 12px;
+}
+
+.ktm-door-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+.ktm-door-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ktm-door-spec-link {
+  color: var(--orange-ink-safe);
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ktm-door-spec-link:hover {
+  text-decoration: underline;
+}
+
+.ktm-door-models {
+  display: grid;
+  gap: 8px;
+}
+
+.ktm-door-model-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(11, 11, 12, 0.16);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  border-left: 4px solid transparent;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.ktm-door-model-btn[data-selected="true"] {
+  border-left-color: var(--orange);
+  background: rgba(255, 102, 0, 0.14);
+  font-weight: 800;
+}
+
+.ktm-door-model-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #8f3000;
+}
+
+.ktm-door-model-note {
+  font-size: 12px;
+  color: rgba(11, 11, 12, 0.68);
+}
+
+@media (max-width: 860px) {
+  .ktm-types {
+    padding-top: 16px;
+  }
+
+  .ktm-doors-row {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+    gap: 4px;
+  }
+
+  .ktm-door {
+    flex: 0 0 54px;
+    width: 100%;
+    transform: none;
+  }
+
+  .ktm-door[data-open="true"] {
+    flex: 1 1 auto;
+  }
+
+  .ktm-door-inner {
+    transform: none;
+    padding: 10px var(--gutter) 14px;
+  }
+
+  .ktm-door[data-open="false"] .ktm-door-visual,
+  .ktm-door[data-open="false"] .ktm-door-body {
+    display: none;
+  }
+
+  .ktm-door[data-open="true"] .ktm-door-title {
+    font-size: clamp(30px, 9vw, 44px);
+  }
+
+  .ktm-door-visual {
+    min-height: 110px;
+  }
+
+  .ktm-door-photo-wrap {
+    max-height: 150px;
+    width: min(290px, 78%);
+  }
+
+  .ktm-door-body {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ktm-door-desc {
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .ktm-door-photo-wrap {
+    max-height: 155px;
+  }
+}
+

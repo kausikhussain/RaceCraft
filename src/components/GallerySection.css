@@ -1,0 +1,205 @@
+.ktm-gallery {
+  position: relative;
+  height: 540svh;
+  background: #0e0f12;
+  color: var(--warm-white);
+}
+
+.ktm-gallery-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 540px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ktm-gallery-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ktm-gallery-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ktm-gallery-top-bar {
+  position: absolute;
+  top: calc(var(--nav-clearance) + 8px);
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ktm-gallery-room-tag {
+  pointer-events: auto;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  background: rgba(14, 15, 18, 0.86);
+  color: var(--bone);
+  font-size: 12px;
+}
+
+.ktm-gallery-room-tag strong {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ktm-gallery-skip {
+  pointer-events: auto;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 245, 242, 0.22);
+  background: rgba(14, 15, 18, 0.88);
+  color: var(--warm-white);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ktm-gallery-bike-btn {
+  position: absolute;
+  transform: translate(-50%, 6px);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  border-radius: 8px;
+  background: rgba(14, 15, 18, 0.92);
+  color: var(--warm-white);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 200ms var(--ease-out);
+}
+
+.ktm-gallery-bike-btn-tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.ktm-gallery-bike-btn:hover,
+.ktm-gallery-bike-btn:focus-visible {
+  transform: translate(-50%, 2px);
+}
+
+.ktm-gallery-trust-card {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(96px + var(--bar) + env(safe-area-inset-bottom, 0px));
+  max-width: min(540px, 90vw);
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(14, 15, 18, 0.92);
+  color: var(--warm-white);
+  border: 1px solid rgba(255, 102, 0, 0.42);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 340ms var(--ease-out), transform 340ms var(--ease-out);
+}
+
+.ktm-gallery-trust-card[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ktm-gallery-rooms {
+  position: absolute;
+  left: 50%;
+  bottom: calc(24px + var(--bar) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: auto;
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px 4px 4px;
+  border-radius: 10px;
+  background: rgba(14, 15, 18, 0.9);
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  overflow: hidden;
+}
+
+.ktm-gallery-walk-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform-origin: left center;
+}
+
+.ktm-room-plate {
+  min-width: 112px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--bone);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.ktm-room-plate[data-active="true"] {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.ktm-gallery-fallback {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: var(--nav-clearance) var(--gutter) 96px;
+}
+
+@media (max-width: 760px) {
+  .ktm-gallery-rooms {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+  }
+
+  .ktm-room-plate {
+    min-width: auto;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ktm-gallery {
+    height: auto;
+  }
+
+  .ktm-gallery-sticky {
+    position: relative;
+    min-height: 540px;
+  }
+}

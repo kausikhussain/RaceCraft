@@ -1,0 +1,32 @@
+.ktm-odometer {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.ktm-odometer-digit {
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+  line-height: 1.05;
+}
+
+.ktm-odometer-drum {
+  display: flex;
+  flex-direction: column;
+  transition: transform 720ms var(--ease-out);
+  will-change: transform;
+}
+
+.ktm-odometer-drum > span {
+  height: 1.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ktm-odometer-drum {
+    transition: none;
+  }
+}

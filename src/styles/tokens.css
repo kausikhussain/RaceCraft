@@ -1,0 +1,63 @@
+:root {
+  /* KTM Identity & Surface Palette */
+  --ink: #0b0b0c;
+  --coal: #151517;
+  --steel: #8f9297;
+  --bone: #e8e4dd;
+  --warm-white: #f7f5f2;
+  --orange: #ff6600;
+  --deep-orange: #d94e00;
+  --orange-ink-safe: #b43e00;
+  --hot: var(--orange);
+
+  /* Surface Hairlines & Shadows */
+  --hairline-dark: rgba(232, 228, 221, 0.14);
+  --hairline-light: rgba(11, 11, 12, 0.14);
+  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 12px 32px rgba(11, 11, 12, 0.12);
+
+  /* Layout & Breakpoint Rhythm */
+  --gutter: clamp(20px, 4vw, 72px);
+  --container-max: 1440px;
+  --bar: calc(100lvh - 100svh);
+  --nav-clearance: 84px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+
+  /* Typography — directly bound to @fontsource-variable/saira/standard.css */
+  --font-display: "Saira Variable", "Saira", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-body: clamp(14px, 1.05vw, 17px);
+  --text-label: clamp(12px, 0.85vw, 14px);
+  --text-title-xl: clamp(44px, 8vw, 126px);
+  --text-title-lg: clamp(32px, 5.4vw, 86px);
+  --text-title-md: clamp(26px, 3.4vw, 52px);
+
+  /* Motion Curves & Durations */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-ui: 220ms;
+  --dur-settle: 440ms;
+  --dur-reveal: 650ms;
+  --dur-brake: 1100ms;
+
+  /* Z-index Hierarchy */
+  --z-canvas: 1;
+  --z-content: 10;
+  --z-offers: 25;
+  --z-configurator: 40;
+  --z-header: 60;
+  --z-sheet: 80;
+  --z-drawer: 90;
+  --z-viewer: 95;
+  --z-slats: 100;
+  --z-preloader: 110;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-ui: 0ms;
+    --dur-settle: 0ms;
+    --dur-reveal: 0ms;
+    --dur-brake: 0ms;
+  }
+}

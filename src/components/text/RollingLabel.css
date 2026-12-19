@@ -1,0 +1,40 @@
+.ktm-rolling-label {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.ktm-rolling-char {
+  position: relative;
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.ktm-rolling-stack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 340ms var(--ease-out);
+  transition-delay: var(--roll-delay, 0ms);
+}
+
+.ktm-rolling-stack > span {
+  height: 1.15em;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ktm-rolling-trigger:hover .ktm-rolling-stack,
+.ktm-rolling-trigger:focus-visible .ktm-rolling-stack,
+.ktm-rolling-label[data-active="true"] .ktm-rolling-stack {
+  transform: translateY(-50%);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .ktm-rolling-stack {
+    transition: none !important;
+    transform: none !important;
+  }
+}

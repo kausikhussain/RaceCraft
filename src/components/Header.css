@@ -1,0 +1,518 @@
+.ktm-header-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  transition: transform 340ms var(--ease-out);
+}
+
+.ktm-header-wrap[data-hidden="true"] {
+  transform: translateY(calc(-100% - 24px));
+}
+
+.ktm-header-pill {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1280px, 100%);
+  padding: 7px 10px 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(247, 245, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  border: 1px solid rgba(11, 11, 12, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  transition: padding 240ms var(--ease-out), background-color 240ms var(--ease-out);
+  overflow: visible;
+}
+
+.ktm-header-pill[data-compact="true"] {
+  padding: 5px 8px 5px 12px;
+}
+
+@media (hover: none), (max-width: 1060px) {
+  .ktm-header-pill {
+    background: var(--warm-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.ktm-header-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(11, 11, 12, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ktm-header-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.ktm-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 4px 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.ktm-logo-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 900;
+  font-variation-settings: "wdth" 110, "wght" 900;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  transform: skewX(-11deg);
+  border-radius: 3px;
+}
+
+.ktm-logo-text {
+  font-weight: 900;
+  font-variation-settings: "wdth" 85, "wght" 900;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.ktm-nav-desktop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+}
+
+.ktm-nav-active-pill,
+.ktm-nav-hover-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+  transition: transform 300ms var(--ease-out), width 300ms var(--ease-out), opacity 180ms ease;
+}
+
+.ktm-nav-active-pill {
+  background: var(--ink);
+  z-index: 0;
+}
+
+.ktm-nav-hover-pill {
+  background: rgba(11, 11, 12, 0.08);
+  z-index: 0;
+}
+
+.ktm-nav-item-wrap {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ktm-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.ktm-nav-link[data-active="true"] {
+  color: var(--warm-white);
+}
+
+.ktm-nav-caret-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin-left: 2px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 11, 12, 0.06);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.ktm-nav-caret-btn:hover {
+  background: rgba(255, 102, 0, 0.22);
+}
+
+.ktm-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ktm-catalog-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(11, 11, 12, 0.16);
+  background: rgba(11, 11, 12, 0.05);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ktm-catalog-pill:hover,
+.ktm-catalog-pill.is-active {
+  background: var(--ink);
+  color: var(--warm-white);
+  border-color: var(--ink);
+}
+
+.ktm-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 11, 12, 0.14);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ktm-cart-btn:hover {
+  background: rgba(11, 11, 12, 0.06);
+  border-color: var(--ink);
+}
+
+.ktm-cart-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ktm-cart-badge[data-pop="true"] {
+  animation: cart-pop 340ms var(--ease-out);
+}
+
+@keyframes cart-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+
+.ktm-bikes-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(580px, 92vw);
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--warm-white);
+  border: 1px solid rgba(255, 102, 0, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  z-index: 2;
+}
+
+.ktm-bikes-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(247, 245, 242, 0.12);
+}
+
+.ktm-bikes-dropdown-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.ktm-bikes-dropdown-note {
+  font-size: 12px;
+  color: var(--steel);
+}
+
+.ktm-bikes-dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ktm-bikes-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 245, 242, 0.08);
+  background: var(--coal);
+  color: var(--warm-white);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.ktm-bikes-dropdown-item:hover,
+.ktm-bikes-dropdown-item:focus-visible {
+  border-color: var(--orange);
+  background: #1d1d21;
+  transform: translateX(3px);
+}
+
+.ktm-bikes-dropdown-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.ktm-bikes-dropdown-cat {
+  display: block;
+  font-size: 11px;
+  color: var(--steel);
+}
+
+.ktm-bikes-dropdown-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+.ktm-bikes-dropdown-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(247, 245, 242, 0.12);
+}
+
+.ktm-dropdown-route-pill {
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 245, 242, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--warm-white);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ktm-dropdown-route-pill:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.ktm-mobile-menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 11, 12, 0.16);
+  background: var(--ink);
+  color: var(--warm-white);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ktm-header-cta-desktop {
+  display: inline-flex;
+}
+
+@media (max-width: 1120px) {
+  .ktm-nav-desktop,
+  .ktm-header-cta-desktop {
+    display: none;
+  }
+
+  .ktm-mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+.ktm-mobile-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  background: var(--ink);
+  color: var(--warm-white);
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+.ktm-mobile-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.ktm-mobile-sheet-brand {
+  color: var(--warm-white);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.ktm-mobile-sheet-links {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.ktm-mobile-sheet-link {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 46px;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(247, 245, 242, 0.08);
+  color: var(--warm-white);
+  text-decoration: none;
+}
+
+.ktm-mobile-sheet-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.ktm-mobile-sheet-label {
+  font-size: clamp(22px, 6vw, 32px);
+  font-weight: 900;
+  font-variation-settings: "wdth" 70, "wght" 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.ktm-mobile-sheet-bikes {
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.ktm-mobile-sheet-bikes-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--steel);
+}
+
+.ktm-mobile-routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.ktm-mobile-route-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 102, 0, 0.25);
+  background: rgba(255, 102, 0, 0.08);
+  color: var(--warm-white);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ktm-mobile-sheet-bikes-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.ktm-mobile-bike-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 245, 242, 0.14);
+  background: var(--coal);
+  color: var(--warm-white);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ktm-mobile-bike-chip span:last-child {
+  color: var(--orange);
+}
+
+.ktm-mobile-sheet-footer {
+  margin-top: auto;
+  padding-top: 12px;
+}

@@ -1,0 +1,160 @@
+.ktm-trade {
+  position: relative;
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--warm-white);
+  overflow: hidden;
+  display: grid;
+}
+
+.ktm-trade-split {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+}
+
+.ktm-trade-pane {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-clearance) + 20px) var(--gutter) calc(34px + var(--bar) + env(safe-area-inset-bottom, 0px));
+  transition: clip-path 520ms var(--ease-out);
+  overflow: hidden;
+}
+
+.ktm-trade-pane--sell {
+  background: #141519;
+  z-index: 1;
+}
+
+.ktm-trade-pane--buy {
+  background: #0d0e11;
+  z-index: 2;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.ktm-trade-bg {
+  position: absolute;
+  inset: -4% -6%;
+  pointer-events: none;
+  transition: transform 320ms ease-out;
+}
+
+.ktm-trade-pane--sell .ktm-trade-bg {
+  background-image:
+    linear-gradient(125deg, rgba(16, 17, 21, 0.86) 20%, rgba(16, 17, 21, 0.45) 100%),
+    url("/media/bikes/390-duke-black.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.ktm-trade-pane--buy .ktm-trade-bg {
+  background-image:
+    linear-gradient(235deg, rgba(16, 17, 21, 0.88) 22%, rgba(25, 16, 10, 0.52) 100%),
+    url("/media/bikes/390-adventure-r-main.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.ktm-trade-seam {
+  position: absolute;
+  top: -5%;
+  bottom: -5%;
+  width: 4px;
+  background: var(--orange);
+  z-index: 4;
+  transform: skewX(-7deg);
+  pointer-events: none;
+  transition: left 520ms var(--ease-out);
+  box-shadow: 0 0 24px rgba(255, 102, 0, 0.55);
+}
+
+.ktm-trade-content {
+  position: relative;
+  z-index: 3;
+  max-width: min(490px, 42vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ktm-trade-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+}
+
+.ktm-trade-pane--buy .ktm-trade-content {
+  align-items: flex-end;
+}
+
+.ktm-trade-title {
+  font-size: clamp(32px, 4.5vw, 66px);
+  color: var(--warm-white);
+}
+
+.ktm-trade-pane--buy .ktm-trade-title {
+  justify-content: flex-end;
+}
+
+.ktm-trade-copy {
+  font-size: 16px;
+  color: var(--bone);
+}
+
+.ktm-trade-pane--buy .ktm-trade-copy {
+  justify-content: flex-end;
+}
+
+.ktm-trade-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ktm-trade-pane--buy .ktm-trade-cta-row {
+  justify-content: flex-end;
+}
+
+@media (max-width: 780px) {
+  .ktm-trade-split {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    min-height: 100svh;
+  }
+
+  .ktm-trade-pane {
+    position: relative;
+    clip-path: none !important;
+    padding: 36px var(--gutter);
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .ktm-trade-pane--buy {
+    border-top: 3px solid var(--orange);
+  }
+
+  .ktm-trade-pane--buy .ktm-trade-content,
+  .ktm-trade-pane--buy .ktm-trade-cta-row {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .ktm-trade-pane--buy .ktm-trade-title,
+  .ktm-trade-pane--buy .ktm-trade-copy {
+    justify-content: flex-start;
+  }
+
+  .ktm-trade-content {
+    max-width: 100%;
+  }
+
+  .ktm-trade-seam {
+    display: none;
+  }
+}
