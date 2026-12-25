@@ -1,5 +1,7 @@
 <div align="center">
 
+<a id="top"></a>
+
 # RaceCraft — KTM Bikeville Showroom
 
 **An immersive architectural motorcycle showcase & verified India dossier built with Next.js App Router, Three.js WebGL, GSAP ScrollTrigger, Lenis, and Playwright.**
@@ -10,8 +12,10 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-0b0b0c?style=for-the-badge&logo=typescript&logoColor=3178c6" />
   <img alt="Three.js" src="https://img.shields.io/badge/Three.js-0.187.0-0b0b0c?style=for-the-badge&logo=threedotjs&logoColor=ffffff" />
   <img alt="GSAP" src="https://img.shields.io/badge/GSAP-ScrollTrigger-ff6600?style=for-the-badge" />
-  <img alt="Playwright" src="https://img.shields.io/badge/Playwright-Chromium_%26_WebKit-ff6600?style=for-the-badge" />
+  <img alt="Routes" src="https://img.shields.io/badge/Build-28_Routes_Clean-ff6600?style=for-the-badge" />
 </p>
+
+[Overview](#project-overview) · [Key Features](#key-features) · [Showcase](#visual-showcase) · [Stack](#technology-stack) · [Structure](#project-structure) · [Local Setup](#installation--local-development) · [Controls](#controls--interactions) · [Credits & Docs](#asset-credits--documentation)
 
 </div>
 
@@ -32,7 +36,7 @@
 RaceCraft (presented visually as the **KTM Bikeville** digital showcase) solves a recurring problem in automotive web showcases: balancing atmospheric 3D WebGL storytelling with strict product accuracy, fast initial paint, mobile ergonomics, and zero synthetic filler.
 
 Key architectural principles implemented directly in the repository:
-- **Authenticated Photography Over Fake Low-Poly 3D:** All motorcycle stages, exhibition murals, family blades, hardware dossiers, and archives use `27` verified open-license & VRTS-confirmed KTM AG cutouts/photographs (`14.5 MB` in `public/media/`) enforced by the pre-build CI script [`scripts/check-catalog.mjs`](scripts/check-catalog.mjs). No procedural geometric bike skeletons, AI-fabricated model photos, or fake shader colour repaints are used.
+- **Authenticated Photography Over Fake Low-Poly 3D:** All motorcycle stages, exhibition murals, family blades, hardware dossiers, and archives use `27` verified open-license & VRTS-confirmed KTM AG cutouts/photographs in [`public/media/`](public/media/) enforced by the pre-build CI script [`scripts/check-catalog.mjs`](scripts/check-catalog.mjs). No procedural geometric bike skeletons, AI-fabricated model photos, or fake shader colour repaints are used.
 - **One Coordinated Animation Clock (`ScrollDirector`):** On desktop, Lenis smooth scrolling ticks inside `gsap.ticker` alongside GSAP ScrollTrigger while touch devices retain native scroll momentum and `prefers-reduced-motion` bypasses smooth-scroll interception cleanly.
 - **Section Sleeping & Safe WebGL Cleanup:** `IntersectionObserver` sleeps off-screen Three.js engines (`ShowroomEngine`, `GalleryEngine`) and carousels outside viewport bounds; `pagehide` and unmount cleanup release textures, geometries, materials, and `ResizeObserver` hooks cleanly.
 - **Honest Commercial Boundaries:** Unknown or unpublished metrics remain labeled `"Not published"`; `POST /api/enquiries` validates input with Zod, enforces honeypot + rate limiting (`12` req/60s), and returns an explicit HTTP `503 SERVICE_UNCONFIGURED` boundary until owner CRM webhook or Resend keys are supplied.
@@ -176,19 +180,18 @@ Key architectural principles implemented directly in the repository:
 ```text
 RaceCraft/
 ├── .env.example                    # Environment variable template (CRM webhook / Resend keys)
-├── .gitignore                      # Ignores dependencies, Next builds, secrets, temp QA & legacy root artifacts
+├── .gitignore                      # Ignores dependencies, Next builds, secrets & Playwright artifacts
 ├── next.config.ts                  # Next.js configuration (reactStrictMode, poweredByHeader: false)
 ├── package.json                    # Scripts & dependencies (check:catalog, build, typecheck, test:e2e)
 ├── playwright.config.ts            # 4-target cross-browser config (chromium & webkit, desktop & mobile)
-├── PROJECT_AUDIT.md                # Pre-release engineering audit & feature inventory
-├── RELEASE_CHECKLIST.md            # Verified build, security & test release sign-off ledger
+├── tsconfig.json                   # Strict TypeScript compiler configuration
 ├── README.md                       # Primary documentation & visual showcase
 ├── docs/
+│   ├── ARCHITECTURE.md             # System topology, WebGL engines, ScrollDirector & /api/enquiries
 │   ├── ASSET_CREDITS.md            # Complete 27-asset media attribution & open-source licenses
-│   ├── screenshots/                # 16 optimized WebP showcase captures (desktop & mobile)
-│   └── *.md                        # Architecture, QA, WCAG 2.2 AA, responsive, performance & readiness docs
+│   ├── DEPLOYMENT.md               # Environment variables, test commands & owner launch checklist
+│   └── screenshots/                # 16 optimized WebP showcase captures (desktop & mobile)
 ├── public/
-│   ├── fonts/                      # WOFF2 weights preserved for direct fallback serving
 │   └── media/                      # 27 verified showroom renders, cutouts, model photos & editorial images
 ├── scripts/
 │   └── check-catalog.mjs           # Pre-build CI integrity check forbidding mock/legacy references
@@ -273,17 +276,23 @@ When both `ENQUIRY_WEBHOOK_URL` and `RESEND_API_KEY` are unset, `POST /api/enqui
 
 ---
 
-## Asset Credits & Legal Disclaimer
+## Asset Credits & Documentation
 
 - Full file-by-file media attributions, photographers, Wikimedia Commons source URLs, open licenses (`CC0`, `CC BY 3.0`, `CC BY 4.0`, `CC BY-SA 4.0`), font licenses, and software packages are documented in [`docs/ASSET_CREDITS.md`](docs/ASSET_CREDITS.md) and rendered on the live `/legal` route.
-- Detailed technical audit reports live in [`docs/`](docs/): [`PROJECT_AUDIT.md`](PROJECT_AUDIT.md), [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md), [`ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`VISUAL_QA_REPORT.md`](docs/VISUAL_QA_REPORT.md), [`FUNCTIONAL_TEST_REPORT.md`](docs/FUNCTIONAL_TEST_REPORT.md), [`RESPONSIVE_REPORT.md`](docs/RESPONSIVE_REPORT.md), [`ACCESSIBILITY_REPORT.md`](docs/ACCESSIBILITY_REPORT.md), and [`OWNER_ACTIONS.md`](docs/OWNER_ACTIONS.md).
+- Core repository documentation lives cleanly inside [`docs/`](docs/): [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (Three.js engines, clock & `/api/enquiries` boundary), [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (environment setup, testing protocol & owner pre-launch checklist), and [`docs/ASSET_CREDITS.md`](docs/ASSET_CREDITS.md).
 
 > **Disclaimer:** RaceCraft is an independent portfolio project created for educational and creative demonstration purposes. It is not affiliated with, endorsed by, or officially associated with KTM AG or Bajaj Auto Limited. All respective trademarks and brand assets belong to their owners.
 
 ---
 
-## Roadmap & Owner Configuration Notes
+## Owner Configuration Notes
 
-- Configure `ENQUIRY_WEBHOOK_URL` or Resend environment keys per [`docs/OWNER_ACTIONS.md`](docs/OWNER_ACTIONS.md) before enabling live test-ride/trade lead intake.
+- Configure `ENQUIRY_WEBHOOK_URL` or Resend environment keys per [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) before enabling live test-ride/trade lead intake.
 - Add verified OEM imagery if expanding full photography coverage from the current `8` photographed models to the `7` spec-only India reference listings in `ADDITIONAL_KTM_INDIA_SPECS`.
 - Verify live city-specific on-road/ex-showroom dealer figures prior to commercial launch.
+
+<div align="center">
+
+[Back to Top](#top)
+
+</div>

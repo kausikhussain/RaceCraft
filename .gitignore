@@ -10,8 +10,8 @@ pnpm-debug.log*
 # Next.js build & TypeScript incremental artifacts
 .next/
 out/
-dist/
 build/
+dist/
 *.tsbuildinfo
 next-env.d.ts
 
@@ -23,7 +23,7 @@ next-env.d.ts
 *.key
 *.p12
 
-# Testing, Playwright & QA temporary artifacts (curated captures live in docs/screenshots/)
+# Playwright, QA & test artifacts (curated captures live in docs/screenshots/)
 test-results/
 playwright-report/
 blob-report/
@@ -40,32 +40,3 @@ desktop.ini
 .vercel/
 logs/
 *.log
-
-# Legacy pre-refactor static prototype files in workspace root (not used by Next.js src/)
-# Leading slashes preserve public/media/hero.png, public/media/showroom.png, and public/media/
-/models/
-/screenshots/
-/app.js
-/engine.js
-/export.mjs
-/icons.js
-/models.js
-/motion.js
-/showroom.js
-/index.html
-/motion.css
-/style.css
-/ride-test.cjs
-/test.cjs
-/400.woff2
-/600.woff2
-/800.woff2
-/900.woff2
-/title.woff2
-/bikes.png
-/hero.png
-/showroom.png
-/anton-license.txt
-/lucide-license.txt
-/saira-license.txt
-/three-license.txt
